@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>بصمة | مونتاج الصور والمقاطع</title>
+<meta name="claude:search" content="بصمة محرر صور ومقاطع فيديو بالعربي يشبه كاب كات: مسح العناصر، فلاتر، نص، قص وسرعة وتصدير. تصميم متحرك بحلقات بصمة.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f0ff;--card:#ffffffd9;--ink:#1b1140;--a:#7b2ff7;--b:#f72f8e;--c:#00a9c7;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e0826;--card:#1c1242d9;--ink:#f4efff;--c:#27e6ff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e0826;--card:#1c1242d9;--ink:#f4efff;--c:#27e6ff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,Tahoma,sans-serif;min-height:100vh;display:flex;flex-direction:column;text-align:center}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+h1{font:400 clamp(4rem,20vw,9rem)/1.2 Lalezar,Tahoma;margin:0;background:linear-gradient(90deg,var(--a),var(--b),var(--c),var(--a));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:300%}}
+main{flex:1;width:min(720px,100%);margin:auto;padding:16px}
+section{display:none}section.on{display:block;animation:pop .5s}
+@keyframes pop{from{opacity:0;transform:scale(.92)}}
+.card{background:var(--card);border:1px solid #9b6bff55;border-radius:28px;padding:20px;margin:12px 0;box-shadow:0 20px 60px #7b2ff733}
+input[type=text]{width:100%;font:inherit;padding:14px;margin:6px 0;border-radius:14px;border:2px solid #9b6bff66;background:transparent;color:inherit;text-align:center}
+button,.btn{font:700 1rem Tajawal,Tahoma;border:0;border-radius:40px;padding:12px 20px;margin:4px;cursor:pointer;color:#fff;background:linear-gradient(90deg,var(--a),var(--b),var(--a));background-size:200%;box-shadow:0 6px 20px #f72f8e55;transition:.3s;display:inline-block}
+button:hover,.btn:hover{background-position:100%;transform:translateY(-3px) scale(1.04)}
+button:active{transform:scale(.95)}
+button:focus-visible,.btn:focus-within{outline:3px solid var(--c)}
+.ghost{background:transparent;color:var(--ink);border:2px solid #9b6bff88;box-shadow:none}
+.sel{outline:3px solid var(--c)}
+.big{font-size:1.3rem;padding:22px 34px}
+#c{max-width:100%;max-height:52vh;border-radius:16px;touch-action:none;background:#000}
+.row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center}
+.panel{display:none}.panel.on{display:block}
+label{display:flex;gap:10px;align-items:center;margin:8px 0}
+input[type=range]{flex:1;accent-color:var(--b)}
+footer{padding:20px;font-weight:700}
+.hero{background:linear-gradient(135deg,#2bb3ff,#4a4df0 60%,#9b3df5);background-size:200% 200%;animation:flow 8s linear infinite alternate;color:#fff;border-radius:28px;padding:28px 20px 70px;text-align:right}
+.hero b{font:400 3rem Lalezar,Tahoma}.hero h2,.hero p{margin:4px 0}
+.starts{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;margin:-50px 10px 16px}
+.start{flex-direction:column;justify-content:center;background:var(--card);border-radius:22px;padding:26px 8px;font-weight:700;font-size:1.15rem;box-shadow:0 12px 30px #4a4df044;cursor:pointer;margin:0}
+.start i,.tool i{font-style:normal;font-size:1.8rem}.start input{position:absolute;opacity:0;width:1px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tool,nav button{background:transparent;color:var(--ink);box-shadow:none;border-radius:18px;margin:0;padding:12px 4px;font-size:.9rem}
+.tool i{display:block;margin-bottom:6px}
+nav{position:sticky;bottom:env(safe-area-inset-bottom,0);display:flex;justify-content:space-around;background:var(--card);border-radius:22px;margin-top:16px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#editor{--ink:#fff;--card:#1d1d24;background:#101014;color:#fff;border-radius:26px;padding:10px;box-shadow:0 0 0 1px #ffffff22,0 24px 70px #7b2ff766}
+#editor>.row:first-child{justify-content:space-between}#save{background:#14d9e5;color:#000}
+#tl{position:relative;margin:8px 0;touch-action:none}#strip{width:100%;height:56px;background:#26262e;border-radius:10px;display:block}
+#head{position:absolute;top:-4px;bottom:-4px;width:3px;background:#fff;border-radius:3px}
+.add{background:#24242c;box-shadow:none;border-radius:10px;padding:8px 14px;margin:4px;cursor:pointer;color:#fff;font-weight:700}
+#tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto}#tabs button{flex:0 0 72px;border:0;padding:8px 2px;font-size:.85rem}#tabs i{display:block;font-style:normal;font-size:1.5rem}
+#list{columns:2;column-gap:10px;margin-top:10px}.tp{width:100%;break-inside:avoid;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;border-radius:20px;margin:0 0 10px;box-shadow:0 10px 26px #0004}
+.tp span{font-size:2.6rem}.tp em{font:400 1.5rem Lalezar,Tahoma}.tp small{color:#fff;opacity:.85}
+.card,nav{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.tool{background:var(--card);box-shadow:0 8px 20px #7b2ff722;border:1px solid #9b6bff33}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<main>
+<section id="login"><h1>بصمة</h1><div class="card"><h2>عرّفنا عليك</h2>
+<input type="text" id="fn" placeholder="اسمك" maxlength="30"><input type="text" id="ln" placeholder="اسم العائلة" maxlength="30">
+<p id="err" role="alert"></p><button id="next">التالي</button></div></section>
+
+<section id="info"><h1>بصمة</h1><div class="card"><h2 id="hi"></h2>
+<p>محرر صور ومقاطع يشتغل داخل متصفحك، وملفاتك ما تنرفع لأي مكان.</p>
+<p>امسح الأشياء الصغيرة، عدّل الألوان، ضيف فلاتر ونصوص، دوّر وغيّر المقاس، وقص المقطع وتحكم بسرعته وصوته، ثم احفظ النتيجة.</p>
+<button id="ok">موافق</button></div></section>
+
+<section id="home">
+<div class="hero"><b>بصمة</b><h2 id="welcome"></h2><p>عدّل صورك ومقاطعك بلمسة</p></div>
+<div class="starts"><label class="start wide"><i>＋</i>فيديو جديد<input type="file" accept="video/*" class="pick" id="pv"></label><label class="start"><i>🖼️</i>تعديل الصورة<input type="file" accept="image/*" class="pick" id="pi"></label></div>
+<div class="grid"><button class="tool" data-w="erase" data-k="img"><i>🧽</i>مسح الأشياء</button><button class="tool" data-w="auto" data-k="img"><i>🪄</i>تحسين تلقائي</button><button class="tool" data-w="fil" data-k="img"><i>✨</i>فلاتر</button><button class="tool" data-w="adj" data-k="img"><i>🎚️</i>ضبط الألوان</button><button class="tool" data-w="txt" data-k="img"><i>🔤</i>كتابة نص</button><button class="tool" data-w="size" data-k="img"><i>📐</i>المقاس والتدوير</button><button class="tool" data-w="vid" data-k="vid"><i>✂️</i>قص المقطع</button><button class="tool" data-w="vid" data-k="vid"><i>⏩</i>سرعة المقطع</button><button class="tool" data-w="vid" data-k="vid"><i>🔇</i>كتم الصوت</button></div>
+<nav><button id="navEdit">✂️<br>تعديل</button><button data-go="temps">🎞️<br>القوالب</button><button id="out">🚪<br>تسجيل خروج</button></nav>
+</section>
+
+<section id="temps"><div class="hero"><b>القوالب</b><p>اختر قالب ثم صورتك أو مقطعك</p></div>
+<div class="row" id="cats"></div><div id="list"></div><input type="file" accept="image/*,video/*" class="pick" id="pt" hidden>
+<nav><button data-go="home">✂️<br>تعديل</button><button class="sel">🎞️<br>القوالب</button></nav></section>
+
+<section id="editor">
+<div class="row"><button class="ghost" id="back">✕</button><b>بصمة</b><button id="save">تصدير</button></div>
+<p id="msg" role="status"></p>
+<canvas id="c"></canvas>
+<div class="row" id="vbar"><button class="ghost" id="play">▶ ❚❚</button><span id="clock"></span></div>
+<div id="tl" dir="ltr"><canvas id="strip" width="720" height="72"></canvas><i id="head"></i></div>
+<div class="row"><label class="add">＋ إضافة صوت<input type="file" accept="audio/*" id="music" hidden></label><button class="add" id="addText">＋ إضافة نص</button></div>
+<div class="row" id="tabs">
+<button class="ghost sel" data-p="erase"><i>🧽</i>مسح</button><button class="ghost" data-p="adj"><i>🎚️</i>ضبط</button><button class="ghost" data-p="fil"><i>✨</i>الفلاتر</button><button class="ghost" data-p="txt"><i>🔤</i>النص</button><button class="ghost" data-p="size"><i>📐</i>المقاس</button><button class="ghost" data-p="vid" id="vtab"><i>✂️</i>تعديل</button><button class="ghost" data-p="eff"><i>💫</i>المؤثرات</button><button class="ghost" data-p="stk"><i>😀</i>ملصقات</button></div>
+<div class="card">
+<div class="panel on" id="erase"><p>ظلّل بإصبعك على الشي اللي تبي تمسحه</p><label>حجم الفرشة<input type="range" id="brush" min="8" max="100" value="35"></label><button id="undo">تراجع</button><button id="clear">إلغاء المسح</button></div>
+<div class="panel" id="adj"><label>السطوع<input type="range" id="br" min="40" max="180" value="100"></label><label>التباين<input type="range" id="co" min="40" max="180" value="100"></label><label>التشبع<input type="range" id="sa" min="0" max="220" value="100"></label></div>
+<div class="panel" id="fil"></div>
+<div class="panel" id="txt"><input type="text" id="text" placeholder="اكتب النص"><label>الحجم<input type="range" id="ts" min="3" max="20" value="8"></label><label>اللون<input type="color" id="tc" value="#ffffff"></label><p>اضغط على الصورة لتحديد مكان النص</p></div>
+<div class="panel" id="stk"><p>اختر ملصق، ثم اضغط على الصورة لتحريكه</p></div>
+<div class="panel" id="eff"><p>المؤثرات تظهر على المقاطع</p></div>
+<div class="panel" id="size"><button data-r="0">الأصلي</button><button data-r="0.5625">9:16</button><button data-r="1">1:1</button><button data-r="1.7778">16:9</button><button id="rot">تدوير</button><button id="flip">قلب</button></div>
+<div class="panel" id="vid"><label>البداية<input type="range" id="s" min="0" step="0.1" value="0"></label><label>النهاية<input type="range" id="e" min="0" step="0.1"></label><p id="times"></p><label>السرعة<input type="range" id="sp" min="0.5" max="2" step="0.25" value="1"></label><label><input type="checkbox" id="mute">كتم الصوت</label></div>
+</div></section>
+</main>
+<footer>صنع الموقع بواسطة المهندس البرمجي : بخيت بن عبد الرحمن المري</footer>
+<script>
+const $=i=>document.getElementById(i),all=q=>document.querySelectorAll(q);
+const show=id=>{all('section').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)};
+// الدخول مرة واحدة
+let user=null;try{user=JSON.parse(localStorage.getItem('basma'))}catch(e){}
+const home=()=>{$('welcome').textContent='هلا والله '+user.f+' '+user.l;show('home')};
+$('next').onclick=()=>{const f=$('fn').value.trim(),l=$('ln').value.trim();if(!f||!l){$('err').textContent='اكتب الاسم واسم العائلة';return}user={f,l};$('err').textContent='';$('hi').textContent='أهلاً '+f+' '+l;show('info')};
+$('ok').onclick=()=>{try{localStorage.setItem('basma',JSON.stringify(user))}catch(e){}home()};
+$('out').onclick=()=>{try{localStorage.removeItem('basma')}catch(e){}user=null;$('fn').value=$('ln').value='';show('login')};
+user&&user.f?home():show('login');
+
+const c=$('c'),x=c.getContext('2d'),mk=()=>document.createElement('canvas');
+const o=mk(),ox=o.getContext('2d',{willReadFrequently:true}),m=mk(),mx=m.getContext('2d',{willReadFrequently:true});
+let src,isVid,url,ratio=0,rot=0,flip=1,plan=null,hist=[],filter='',pos={x:.5,y:.85},down=false,last,raf,busy=false,ac,dest;
+const base=mk();let dirty=true,want='';
+const msg=t=>$('msg').textContent=t;
+function size(){const w=isVid?src.videoWidth:src.naturalWidth,h=isVid?src.videoHeight:src.naturalHeight;let W=rot%2?h:w,H=rot%2?w:h;if(ratio){W/H>ratio?W=H*ratio:H=W/ratio}const k=Math.min(1,(isVid?('filter' in x?960:640):1280)/Math.max(W,H));c.width=o.width=m.width=Math.round(W*k)&~1;c.height=o.height=m.height=Math.round(H*k)&~1;o.k=k;plan=null;hist=[];base.width=c.width;base.height=c.height;dirty=true}
+// المسح: نعبّي كل بكسل ممسوح من أقرب البكسلات حوله
+function build(){const W=m.width,H=m.height,N=W*H,a=mx.getImageData(0,0,W,H).data,hit=new Uint8Array(N),ids=[];
+for(let i=0;i<N;i++)if(a[i*4+3]){hit[i]=1;ids.push(i)}
+const sum=new Float64Array(ids.length),P=ids.map(i=>[i*4,[],0]),src8=new Int32Array(N),dist=new Int32Array(N);
+for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]){const off=dy*W+dx;
+for(let n=0;n<N;n++){const i=off>0?N-1-n:n;if(!hit[i])continue;const X=i%W+dx,Y=(i/W|0)+dy;
+if(X<0||Y<0||X>=W||Y>=H)src8[i]=-1;else{const j=i+off;if(!hit[j]){src8[i]=j;dist[i]=1}else{src8[i]=src8[j];dist[i]=dist[j]+1}}}
+ids.forEach((i,q)=>{if(src8[i]>=0){const w=1/(dist[i]*dist[i]);P[q][1].push(src8[i]*4,w);sum[q]+=w}})}
+P.forEach((p,q)=>p[2]=sum[q]);const good=P.filter(p=>p[2]);plan=good.length?good:null;dirty=true}
+function fill(){const im=ox.getImageData(0,0,o.width,o.height),d=im.data;for(const[i,s,sum]of plan)for(let k=0;k<3;k++){let v=0;for(let j=0;j<s.length;j+=2)v+=d[s[j]+k]*s[j+1];d[i+k]=v/sum}ox.putImageData(im,0,0)}
+function compose(){const w=isVid?src.videoWidth:src.naturalWidth,h=isVid?src.videoHeight:src.naturalHeight,k=o.k;
+ox.save();ox.translate(o.width/2,o.height/2);ox.rotate(rot*Math.PI/2);ox.scale(flip*k,k);ox.drawImage(src,-w/2,-h/2,w,h);ox.restore();
+if(plan)fill();
+const bx=base.getContext('2d',{willReadFrequently:true});const br=$('br').value,co=$('co').value,sa=$('sa').value,f=`brightness(${br}%) contrast(${co}%) saturate(${sa}%) ${filter}`;
+if('filter' in bx){bx.filter=f;bx.drawImage(o,0,0);bx.filter='none'}else{bx.drawImage(o,0,0);tint(f,bx)}}
+function render(){if(!src||(isVid&&src.readyState<2))return;if(isVid||dirty){compose();dirty=false}x.drawImage(base,0,0);deco();
+const t=$('text').value;if(t){const z=c.height*$('ts').value/100;x.font=`700 ${z}px Tajawal,Tahoma`;x.textAlign='center';x.direction='rtl';x.lineWidth=z/8;x.strokeStyle='#000a';x.strokeText(t,pos.x*c.width,pos.y*c.height);x.fillStyle=$('tc').value;x.fillText(t,pos.x*c.width,pos.y*c.height)}
+if(down&&tab==='erase'){x.globalAlpha=.55;x.drawImage(m,0,0);x.globalAlpha=1}}
+// بديل الفلاتر للمتصفحات اللي ما تدعمها (سفاري)
+function tint(f,x){const list=[...f.matchAll(/([a-z-]+)\(([\d.]+)(%|px|deg)?\)/g)].map(a=>[a[1],a[3]==='%'?a[2]/100:+a[2]]).filter(([n,v])=>!((n==='brightness'||n==='contrast'||n==='saturate')&&v===1));if(!list.length)return;
+if(list.some(a=>a[0]==='blur')){const t=mk();t.width=c.width/3;t.height=c.height/3;t.getContext('2d').drawImage(base,0,0,t.width,t.height);x.drawImage(t,0,0,c.width,c.height)}
+const im=x.getImageData(0,0,c.width,c.height),d=im.data;
+for(let i=0;i<d.length;i+=4){let r=d[i],g=d[i+1],b=d[i+2];for(const[n,v]of list){const l=.21*r+.72*g+.07*b;
+if(n==='brightness'){r*=v;g*=v;b*=v}else if(n==='contrast'){r=(r-128)*v+128;g=(g-128)*v+128;b=(b-128)*v+128}else if(n==='saturate'||n==='grayscale'){const k=n==='grayscale'?1-v:v;r=l+(r-l)*k;g=l+(g-l)*k;b=l+(b-l)*k}else if(n==='sepia'){const R=.39*r+.77*g+.19*b,G=.35*r+.69*g+.17*b,B=.27*r+.53*g+.13*b;r+=(R-r)*v;g+=(G-g)*v;b+=(B-b)*v}else if(n==='invert'){r+=(255-2*r)*v;g+=(255-2*g)*v;b+=(255-2*b)*v}else if(n==='hue-rotate'){const a=v*Math.PI/180,k=Math.cos(a),q=Math.sin(a)/1.732,m=(r+g+b)/3,R=m+(r-m)*k+(b-g)*q,G=m+(g-m)*k+(r-b)*q,B=m+(b-m)*k+(g-r)*q;r=R;g=G;b=B}}
+d[i]=r;d[i+1]=g;d[i+2]=b}x.putImageData(im,0,0)}
+function loop(){if(isVid){const d=+$('e').max;$('head').style.left=src.currentTime/d*100+'%';$('clock').textContent=src.currentTime.toFixed(1)+' / '+d.toFixed(1);if(mu){if(src.paused)mu.pause();else if(mu.paused)mu.play().catch(()=>{})}}if(isVid){const s=+$('s').value,e=+$('e').value;if(!busy&&(src.currentTime>=e||src.currentTime<s-.3))src.currentTime=s;src.playbackRate=+$('sp').value}render();raf=requestAnimationFrame(loop)}
+function stop(){clearMusic();cancelAnimationFrame(raf);if(isVid&&src)src.pause();src=null;if(url)URL.revokeObjectURL(url)}
+function times(){$('times').textContent=`من ${(+$('s').value).toFixed(1)} إلى ${(+$('e').value).toFixed(1)} ثانية`}
+all('.pick').forEach(inp=>inp.onchange=()=>{const f=inp.files[0];inp.value='';if(!f)return;stop();isVid=f.type.startsWith('video');url=URL.createObjectURL(f);ratio=rot=0;flip=1;filter='';$('text').value='';$('br').value=$('co').value=$('sa').value=100;$('sp').value=1;
+const el=isVid?document.createElement('video'):new Image();ac&&ac.close();ac=null;
+const ready=()=>{src=el;size();if(isVid){const d=isFinite(el.duration)?el.duration:60;$('s').max=$('e').max=d;$('s').value=0;$('e').value=d;times()}$('vbar').hidden=$('vtab').hidden=!isVid;msg('');eff='';stk='';if(tpl){[,,ratio,filter]=tpl;$('text').value=tpl[4];$('tc').value=tpl[5];eff=tpl[6];stk=tpl[7];tpl=null;size()}$('tl').hidden=!isVid;$('music').parentNode.hidden=!isVid;(document.querySelector(`#tabs [data-p="${want||'erase'}"]:not([hidden])`)||$('tabs').firstElementChild).click();if(want==='auto'){$('br').value=108;$('co').value=112;$('sa').value=118;document.querySelector('[data-p=adj]').click();dirty=true}want='';show('editor');if(isVid){busy=true;thumbs(el).then(()=>busy=false)}loop()};
+el.onerror=()=>msg('ما قدرنا نفتح الملف، جرّب صيغة ثانية');
+if(isVid){el.playsInline=true;el.preload='auto';el.onloadeddata=()=>{el.onloadeddata=null;ready()}}else el.onload=ready;el.src=url;if(isVid)el.load()});
+let tab='erase',eff='',stk='',spos={x:.5,y:.2},tpl=null,mu=null;
+all('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+// قوالب: [الاسم، القسم، المقاس، الفلتر، النص، اللون، المؤثر، الملصق، الخلفية]
+const T=[['ذكريات ٢٠٢٧','مناسبات',.5625,'sepia(.35) saturate(1.5)','سنة ٢٠٢٧ ✨','#ffd76a','زوم','🎉','#2b1055,#ff5f9e'],
+['سينمائي','سينما',1.7778,'contrast(1.25) saturate(1.3) brightness(.9)','قصة ما انحكت','#ffffff','ظهور','','#0f2027,#2c5364'],
+['يوم هادي','يوميات',1,'brightness(1.15) saturate(.8)','يوم حلو ☁️','#ffffff','زوم','🌿','#56ab2f,#a8e063'],
+['حماس','رياضة',.5625,'contrast(1.4) saturate(1.6)','ما نستسلم 🔥','#ffe600','اهتزاز','⚡','#f12711,#f5af19'],
+['أبيض وأسود','سينما',.5625,'grayscale(1)','للذكرى','#ffffff','ظهور','🤍','#232526,#8e9eab'],
+['فلاش','يوميات',.5625,'saturate(1.4)','لحظة 📸','#ffffff','فلاش','✨','#8e2de2,#00c6ff'],
+['عيدكم مبارك','مناسبات',1,'sepia(.2) saturate(1.3)','عيدكم مبارك','#ffd76a','زوم','🌙','#141e30,#6a3093']];
+function list(cat){$('list').replaceChildren(...T.filter(t=>cat==='الكل'||t[1]===cat).map(t=>{const b=document.createElement('button');b.className='tp';b.style.background=`linear-gradient(160deg,${t[8]})`;b.style.aspectRatio=Math.max(t[2],.7);b.innerHTML=`<span>${t[7]||'🎬'}</span><em style="color:${t[5]}">${t[4]}</em><small>${t[0]}</small>`;b.onclick=()=>{tpl=t;want='';$('pt').click()};return b}));all('#cats button').forEach(b=>b.classList.toggle('sel',b.textContent===cat))}
+['الكل',...new Set(T.map(t=>t[1]))].forEach(c=>{const b=document.createElement('button');b.className='ghost';b.textContent=c;b.onclick=()=>list(c);$('cats').append(b)});list('الكل');
+const chips=(id,arr,fn)=>arr.forEach(v=>{const b=document.createElement('button');b.textContent=v||'بدون';b.onclick=()=>{fn(v);dirty=true};$(id).append(b)});
+chips('stk',['','🔥','✨','❤️','😂','👑','🎉','🌙','⚡','⭐'],v=>stk=v);
+chips('eff',['','زوم','ظهور','فلاش','اهتزاز'],v=>eff=v);
+function deco(){if(isVid&&eff){const t=Math.max(0,src.currentTime-+$('s').value),W=c.width,H=c.height;if(eff==='زوم'||eff==='اهتزاز'){const z=eff==='زوم'?1+Math.min(t,8)*.025:1.06,j=eff==='زوم'?0:Math.sin(t*40)*W*.01;x.drawImage(base,(W-W*z)/2+j,(H-H*z)/2,W*z,H*z)}else{const a=eff==='ظهور'?1-t:1-(t%2)*4;if(a>0){x.globalAlpha=Math.min(a,1);x.fillStyle=eff==='ظهور'?'#000':'#fff';x.fillRect(0,0,W,H);x.globalAlpha=1}}}
+if(stk){x.font=c.width*.16+'px sans-serif';x.textAlign='center';x.fillText(stk,spos.x*c.width,spos.y*c.height)}}
+function clearMusic(){if(mu){mu.pause();mu.n&&mu.n.disconnect();mu=null}}
+$('music').onchange=e=>{const f=e.target.files[0];if(!f)return;if(!isVid)return msg('الصوت للمقاطع فقط');clearMusic();mu=new Audio(URL.createObjectURL(f));mu.loop=true;msg('🎵 انضاف الصوت')};
+$('addText').onclick=()=>{document.querySelector('[data-p=txt]').click();$('text').focus()};
+const seek=e=>{if(!isVid||busy)return;const r=$('strip').getBoundingClientRect();src.currentTime=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))*+$('e').max};
+$('tl').onpointerdown=e=>{$('tl').setPointerCapture(e.pointerId);seek(e)};$('tl').onpointermove=e=>e.buttons&&seek(e);
+async function thumbs(v){const g=$('strip').getContext('2d'),d=+$('e').max;g.clearRect(0,0,720,72);for(let i=0;i<8&&src===v;i++){await new Promise(r=>{v.onseeked=r;setTimeout(r,800);v.currentTime=d*(i+.5)/8});g.drawImage(v,i*90,0,90,72)}v.onseeked=null;if(src===v)v.currentTime=0}
+all('.tool').forEach(b=>b.onclick=()=>{want=b.dataset.w;$(b.dataset.k==='vid'?'pv':'pi').click()});
+$('navEdit').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+all('label.start').forEach(l=>l.addEventListener('pointerdown',()=>want=''));
+all('#tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.p;all('#tabs button').forEach(q=>q.classList.toggle('sel',q===b));all('.panel').forEach(p=>p.classList.toggle('on',p.id===tab))});
+[['بدون',''],['أبيض وأسود','grayscale(1)'],['قديم','sepia(.8)'],['دافئ','sepia(.35) saturate(1.5)'],['بارد','hue-rotate(20deg) saturate(.9)'],['سينمائي','contrast(1.25) saturate(1.3) brightness(.9)'],['حلم','blur(2px) brightness(1.15)'],['معكوس','invert(1)']].forEach(([n,v])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{filter=v;dirty=true};$('fil').append(b)});
+['br','co','sa'].forEach(i=>$(i).oninput=()=>dirty=true);
+const at=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+function stroke(p){mx.strokeStyle='#ff2f8e';mx.lineCap='round';mx.lineWidth=$('brush').value*c.width/600;mx.beginPath();mx.moveTo(...last);mx.lineTo(p[0]+.1,p[1]);mx.stroke();last=p}
+c.onpointerdown=e=>{const p=at(e);if(tab==='stk'){spos={x:p[0]/c.width,y:p[1]/c.height};dirty=true;return}if(tab==='txt'){pos={x:p[0]/c.width,y:p[1]/c.height};return}if(tab!=='erase'||busy)return;c.setPointerCapture(e.pointerId);hist.push(mx.getImageData(0,0,m.width,m.height));if(hist.length>10)hist.shift();down=true;last=p;stroke(p)};
+c.onpointermove=e=>down&&stroke(at(e));
+c.onpointerup=c.onpointercancel=()=>{if(down){down=false;build()}};
+$('undo').onclick=()=>{const h=hist.pop();if(h){mx.putImageData(h,0,0);build()}};
+$('clear').onclick=()=>{mx.clearRect(0,0,m.width,m.height);plan=null;hist=[];dirty=true};
+all('[data-r]').forEach(b=>b.onclick=()=>{if(busy)return;ratio=+b.dataset.r;size()});
+$('rot').onclick=()=>{if(!busy){rot=(rot+1)%4;size()}};$('flip').onclick=()=>{if(!busy){flip*=-1;size()}};
+$('s').oninput=$('e').oninput=ev=>{const s=$('s'),e=$('e');if(+e.value-+s.value<.5){ev.target===s?s.value=e.value-.5:e.value=+s.value+.5}times()};
+$('mute').onchange=()=>{if(src&&!ac)src.muted=$('mute').checked;if(ac)ac.g.gain.value=$('mute').checked?0:1};
+$('play').onclick=()=>{if(busy)return;src.paused?src.play():src.pause()};
+$('back').onclick=()=>{if(busy)return;stop();home()};
+async function give(blob,name){try{const d=window.claude&&await window.claude.use('downloads');if(d)await d.save({filename:name,data:blob});else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}msg('خلصنا ✅')}catch(e){msg('ما تم الحفظ، اضغط حفظ مرة ثانية');}}
+let ready=null;
+$('save').onclick=async()=>{if(busy||!src)return;
+if(ready){const r=ready;ready=null;$('save').textContent='تصدير';return give(...r)}
+if(!isVid){render();return c.toBlob(b=>give(b,'basma.png'),'image/png')}
+if(!window.MediaRecorder||!c.captureStream)return msg('متصفحك ما يدعم تصدير المقاطع، جرّب كروم');
+busy=true;try{
+if(!ac){ac=new AudioContext();const n=ac.createMediaElementSource(src);ac.g=ac.createGain();dest=ac.createMediaStreamDestination();n.connect(ac.g);ac.g.connect(dest);ac.g.connect(ac.destination);src.muted=false}
+if(mu&&!mu.n){mu.n=ac.createMediaElementSource(mu);mu.n.connect(ac.destination)}if(mu){mu.n.connect(dest);mu.currentTime=0}
+ac.resume();ac.g.gain.value=$('mute').checked?0:1;
+src.pause();await new Promise(r=>{src.onseeked=r;src.currentTime=+$('s').value});src.onseeked=null;
+const st=c.captureStream(30);dest.stream.getAudioTracks().forEach(t=>st.addTrack(t));
+const type=['video/mp4','video/webm'].find(t=>MediaRecorder.isTypeSupported(t)),rec=new MediaRecorder(st,{mimeType:type}),parts=[];
+rec.ondataavailable=e=>parts.push(e.data);
+rec.onstop=()=>{busy=false;ready=[new Blob(parts,{type}),'basma.'+(type.includes('mp4')?'mp4':'webm')];msg('المقطع جاهز، اضغط تنزيل');$('save').textContent='⬇️ تنزيل'};
+rec.start();await src.play();msg('جاري التصدير… خل الصفحة مفتوحة');
+const tick=()=>{if(src.currentTime>=+$('e').value-.05||src.ended){src.pause();rec.stop()}else requestAnimationFrame(tick)};tick();
+}catch(e){busy=false;msg('تعذر تصدير المقطع')}};
+// خلفية: حلقات بصمة متحركة
+const fx=$('fx'),g=fx.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function bg(t){const W=fx.width=innerWidth,H=fx.height=innerHeight;g.lineWidth=2;
+for(const[cx,cy,h]of[[W*.9,H*.12,280],[W*.08,H*.85,190]])for(let r=1;r<18;r++){g.strokeStyle=`hsla(${h+r*7},90%,60%,.28)`;g.beginPath();for(let a=0;a<=6.3;a+=.1){const R=r*18+Math.sin(a*3+r*.6+t/900)*7;g.lineTo(cx+Math.cos(a)*R*.8,cy+Math.sin(a)*R)}g.setLineDash([R0(r),14]);g.lineDashOffset=t/40*(r%2?1:-1);g.stroke()}
+for(let i=0;i<30;i++){g.fillStyle=`hsla(${i*37},95%,65%,.6)`;g.beginPath();g.arc((i*137)%W,H-((i*91+t/(20+i%7*5))%H),2+i%3,0,7);g.fill()}
+if(!still&&!busy&&!src)requestAnimationFrame(bg);else setTimeout(()=>requestAnimationFrame(bg),still?5000:200)}
+function R0(r){return 40+r*9}
+requestAnimationFrame(bg);
+</script>
+</body>
+</html>
